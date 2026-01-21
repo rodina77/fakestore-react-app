@@ -1,0 +1,19 @@
+import type { ReactNode } from "react"
+import { useSelector } from "react-redux"
+import type { RootState } from "../app/store"
+import { Navigate } from "react-router-dom"
+
+const ProtectedRoutes = ({ children }: { children: ReactNode }) => {
+    const { isAuthenticated } = useSelector((state: RootState) => state.auth)
+
+
+    if (!isAuthenticated) {
+        return <Navigate to="/login" replace />
+    }
+
+    return children
+
+
+}
+
+export default ProtectedRoutes;
